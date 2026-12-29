@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=bundle_config_schema.json
+bundle:
+  name: leetcode-bundle
+
+resources:
+  jobs:
+    execute-leetcode-solutions:
+      name: execute-leetcode-solutions
+      tasks:
+        - task_key: employees_earning_more_than_their_managers
+          notebook_task:
+            notebook_path: "./notebooks/181. Employees Earning More Than Their Managers.py"
+        - task_key: rising_temperature
+          depends_on:
+            - task_key: employees_earning_more_than_their_managers
+          notebook_task:
+            notebook_path: "./notebooks/197. Rising Temperature.py"
+
+targets:
+  development:
+    workspace:
+      host: https://dbc-d8b02f49-8eb3.cloud.databricks.com/
