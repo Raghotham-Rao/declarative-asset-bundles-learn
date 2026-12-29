@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+dab_from_local/.gitignore
+dab_from_local/AGENTS.md
+dab_from_local/databricks.yml
+dab_from_local/pyproject.toml
+dab_from_local/README.md
+dab_from_local/.vscode/__builtins__.pyi
+dab_from_local/.vscode/extensions.json
+dab_from_local/.vscode/settings.json
+dab_from_local/fixtures/.gitkeep
+dab_from_local/resources/sample_job.job.yml
+dab_from_local/src/sample_notebook.ipynb
+dab_from_local/src/dab_from_local/__init__.py
+dab_from_local/src/dab_from_local/main.py
+dab_from_local/src/dab_from_local/taxis.py
+dab_from_local/tests/conftest.py
+dab_from_local/tests/sample_taxis_test.py
