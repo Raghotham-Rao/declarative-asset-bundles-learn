@@ -10,4 +10,5 @@ jobs:
     steps:
       - run: echo "Hello from Github Actions"
       - run: date
-      - run: echo "The host url is: ${{vars.DATABRICKS_WORKSPACE_URL}}"
+      - run: |
+          echo "The host url is: ${{vars.DATABRICKS_WORKSPACE_URL}}"
