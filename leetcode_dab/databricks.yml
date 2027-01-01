@@ -20,6 +20,9 @@ resources:
             - task_key: employees_earning_more_than_their_managers
           notebook_task:
             notebook_path: "./notebooks/584. Find Customer Referee.py"
+        - task_key: game_play_analysis
+          notebook_task:
+            notebook_path: "./notebooks/512. Game Play Analysis II.py"
 
 targets:
   development:
