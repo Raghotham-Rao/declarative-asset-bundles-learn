@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  greet:
+  deploy:
     runs-on: ubuntu-latest
     environment: dev
     steps:
@@ -25,3 +25,27 @@ jobs:
         env:
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
           DATABRICKS_BUNDLE_TARGET: development
+
+  execute:
+    
+    needs: deploy
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: databricks/setup-cli@main
+
+      - run: echo "starting execution"
+      - run: |
+          databricks bundle run execute-leetcode-solutions
+        working-directory: ./leetcode_dab/
+        env:
+          DATABRICKS_BUNDLE_TARGET: development
+          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
+
+      - run: databricks bundle run game_play_analysis_solutions
+        working-directory: ./leetcode_dab/
+        env:
+          DATABRICKS_BUNDLE_TARGET: development
+          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}

@@ -28,6 +28,8 @@ resources:
           notebook_task:
             notebook_path: "./notebooks/512. Game Play Analysis II.py"
         - task_key: game_play_analyses_iv
+          depends_on:
+            - task_key: game_play_analyses_ii
           notebook_task:
             notebook_path: "./notebooks/550. Game Play Analysis IV.py"
 
