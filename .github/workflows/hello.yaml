@@ -41,11 +41,11 @@ jobs:
           databricks bundle run execute-leetcode-solutions
         working-directory: ./leetcode_dab/
         env:
-          DATABRICKS_BUNDLE_TARGET: development
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
+          DATABRICKS_BUNDLE_TARGET: development
 
       - run: databricks bundle run game_play_analysis_solutions
         working-directory: ./leetcode_dab/
         env:
-          DATABRICKS_BUNDLE_TARGET: development
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
+          DATABRICKS_BUNDLE_TARGET: development
