@@ -2,6 +2,9 @@ name: Hello
 
 on:
   push:
+    branches:
+      - dev
+      - feat/first-dab
   workflow_dispatch:
 
 jobs:
@@ -9,7 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: dev
     steps:
+      - uses: actions/checkout@v3
+      - uses: databricks/setup-cli@main
+
       - run: echo "Hello from Github Actions"
       - run: date
       - run: |
           echo "The host url is: ${{vars.DATABRICKS_WORKSPACE_URL}}"
+      - run: |
+          databricks bundle deploy
+        working-directory: ./leetcode_dab/

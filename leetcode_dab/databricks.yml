@@ -15,6 +15,11 @@ resources:
             - task_key: employees_earning_more_than_their_managers
           notebook_task:
             notebook_path: "./notebooks/197. Rising Temperature.py"
+        - task_key: customer_referee
+          depends_on:
+            - task_key: employees_earning_more_than_their_managers
+          notebook_task:
+            notebook_path: "./notebooks/584. Find Customer Referee.py"
 
 targets:
   development:
